@@ -259,5 +259,21 @@ const paramOff = runSkinBoot('?skin=default', 'agent2api');
 assert.strictEqual(paramOff.attr, 'default', '?skin=default 应恢复默认皮肤');
 assert.strictEqual(paramOff.stored, 'default', '?skin=default 应写回 localStorage');
 
+// 账号页 Agent2API 复刻工作台结构与筛选钩子
+for (const marker of [
+  'id="a2AcctFilterCard"',
+  'id="a2AcctProvider"',
+  'id="a2AcctSearch"',
+  'id="a2AcctTableBar"',
+  'id="a2AcctFooter"',
+  'id="a2TopEnabledPill"',
+  'function accountIsRateLimited(',
+  'function a2SelectProvider(',
+  'function a2SetAccountStatus(',
+  'function a2SetAccountQuota(',
+]) {
+  assert.ok(html.includes(marker), '缺少账号页复刻结构或钩子: ' + marker);
+}
+
 console.log('dashboard theme assertions passed '
   + `(${mustBeGlobal.length} exported handlers, ${handlers.size} inline handlers swept)`);

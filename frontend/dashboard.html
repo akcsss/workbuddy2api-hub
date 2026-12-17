@@ -10833,7 +10833,11 @@ footer .log-path summary{cursor:pointer;color:var(--accent)}
 /* 默认皮肤下隐藏 Agent2API 专属标识与面包屑前缀 */
 .next-brand-glyph-a2,
 .a2-gate-logo,
-.a2-crumb-prefix{
+.a2-crumb-prefix,
+.a2-acct-filter-card,
+.a2-acct-tablebar,
+.a2-acct-footer,
+.a2-top-status-pill{
   display:none;
 }
 
@@ -11626,6 +11630,256 @@ html[data-ui="next"][data-next-skin="agent2api"] #pageSettings .next-settings-co
     display:none;
   }
 }
+
+/* 账号页工作台复刻 (Agent2API Accounts Workbench) */
+html[data-ui="next"][data-next-skin="agent2api"] #a2TopEnabledPill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:28px;
+  padding:0 11px;
+  border-radius:999px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+  font-size:12px;
+  font-weight:550;
+  color:var(--fg);
+  white-space:nowrap;
+}
+html[data-ui="next"][data-next-skin="agent2api"] #a2TopEnabledPill[hidden]{
+  display:none !important;
+}
+html[data-ui="next"][data-next-skin="agent2api"] #a2TopEnabledPill .a2-status-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--dim-light);
+  flex:0 0 7px;
+}
+html[data-ui="next"][data-next-skin="agent2api"] #a2TopEnabledPill.is-active .a2-status-dot{
+  background:var(--accent2);
+}
+html[data-ui="next"][data-next-skin="agent2api"] #pageAccounts #nextAccountsRealmSwitch,
+html[data-ui="next"][data-next-skin="agent2api"] #workbuddyAccountsSection > h2,
+html[data-ui="next"][data-next-skin="agent2api"] #workbuddyAccountsSection .acct-filterbar,
+html[data-ui="next"][data-next-skin="agent2api"] #workbuddyAccountsSection #accountToolbar:not(.a2-tools-open),
+html[data-ui="next"][data-next-skin="agent2api"] #workbuddyAccountsSection #acctPagination{
+  display:none !important;
+}
+html[data-ui="next"][data-next-skin="agent2api"] #a2AcctFilterCard{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:14px 16px;
+  margin:0 0 12px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:var(--shadow-sm);
+}
+html[data-ui="next"][data-next-skin="agent2api"][data-theme="dark"] #a2AcctFilterCard{
+  box-shadow:none;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-acct-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  min-width:0;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-filter-group{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-filter-lbl{
+  font-size:12.5px;
+  color:var(--dim);
+  white-space:nowrap;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-vsep{
+  width:1px;
+  height:18px;
+  background:var(--line);
+  flex:0 0 1px;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-select{
+  height:30px;
+  padding:0 10px;
+  border-radius:9px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  color:var(--fg);
+  font:inherit;
+  font-size:12.5px;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-search-box{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:30px;
+  width:220px;
+  max-width:100%;
+  padding:0 10px;
+  border-radius:9px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  color:var(--dim);
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-search-box:focus-within{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-search-box svg{
+  width:14px;
+  height:14px;
+  flex:0 0 14px;
+  opacity:.72;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-search-box input{
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  height:100%;
+  width:100%;
+  min-width:0;
+  color:var(--fg);
+  font:inherit;
+  font-size:12.5px;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-acct-seg em{
+  font-style:normal;
+  font-size:11px;
+  color:var(--dim-light);
+  margin-left:3px;
+  font-variant-numeric:tabular-nums;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-acct-seg .a2-seg-btn.active em{
+  color:var(--dim);
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-acct-cta-group{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-acct-cta-group button{
+  height:30px;
+  padding:0 12px;
+  font-size:12.5px;
+}
+html[data-ui="next"][data-next-skin="agent2api"] #workbuddyAccountsSection{
+  padding:0 !important;
+  overflow:hidden;
+}
+html[data-ui="next"][data-next-skin="agent2api"] #a2AcctTableBar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:10px 16px;
+  border-bottom:1px solid var(--line);
+  background:var(--panel);
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-acct-tablebar-left,
+html[data-ui="next"][data-next-skin="agent2api"] .a2-acct-tablebar-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-sel-all{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:12.5px;
+  color:var(--fg);
+  cursor:pointer;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-sel-all input{
+  width:15px;
+  height:15px;
+  accent-color:var(--accent);
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-link-btn{
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:var(--dim);
+  font:inherit;
+  font-size:12px;
+  padding:2px 4px;
+  cursor:pointer;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-link-btn:hover{
+  color:var(--accent);
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-sel-summary{
+  font-size:12px;
+  color:var(--dim);
+  font-variant-numeric:tabular-nums;
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-sel-summary b{
+  color:var(--fg);
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-acct-tablebar-right button.active{
+  background:var(--accent-soft) !important;
+  color:var(--accent) !important;
+  border-color:var(--accent) !important;
+}
+html[data-ui="next"][data-next-skin="agent2api"] #workbuddyAccountsSection #accountToolbar.a2-tools-open{
+  padding:10px 16px;
+  margin:0 !important;
+  border-bottom:1px solid var(--line);
+  background:var(--panel2);
+}
+html[data-ui="next"][data-next-skin="agent2api"] #workbuddyAccountsSection .table-wrap{
+  border:0 !important;
+  border-radius:0 !important;
+}
+html[data-ui="next"][data-next-skin="agent2api"] #a2AcctFooter{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:10px 16px;
+  border-top:1px solid var(--line);
+  background:var(--panel2);
+  font-size:12px;
+  color:var(--dim);
+  font-variant-numeric:tabular-nums;
+}
+html[data-ui="next"][data-next-skin="agent2api"] #a2AcctFooter b{
+  color:var(--fg);
+}
+html[data-ui="next"][data-next-skin="agent2api"] .a2-pg-jump{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+html[data-ui="next"][data-next-skin="agent2api"] #a2PgJump{
+  width:52px;
+  height:26px;
+  padding:0 6px;
+  text-align:center;
+  font-size:12px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:7px;
+  color:var(--fg);
+}
+@media (max-width:760px){
+  html[data-ui="next"][data-next-skin="agent2api"] .a2-vsep{display:none;}
+  html[data-ui="next"][data-next-skin="agent2api"] .a2-acct-cta-group{margin-left:0;}
+  html[data-ui="next"][data-next-skin="agent2api"] .a2-search-box{width:100%;}
+}
 </style>
 </head>
 <body>
@@ -11985,6 +12239,7 @@ html[data-ui="next"][data-next-skin="agent2api"] #pageSettings .next-settings-co
         </div>
       </div>
       <div class="next-topbar-actions" id="nextTopbarActions">
+        <span id="a2TopEnabledPill" class="a2-top-status-pill" hidden><span class="a2-status-dot"></span><span id="a2TopEnabledText">0 个启用</span></span>
         <div id="nextRealmPill" class="next-realm-picker" data-next-realm-picker><button type="button" id="nextRealmToggle" class="next-realm-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="nextRealmMenu" title="切换当前查看版本"><span class="next-status-dot"></span><span id="nextRealmName">国际版</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 9 5 5 5-5"/></svg></button><div id="nextRealmMenu" class="next-realm-menu" role="menu" aria-label="选择查看版本" hidden><button type="button" role="menuitemradio" data-realm="intl" ><span>国际版</span><small>Global</small></button><button type="button" role="menuitemradio" data-realm="cn" ><span>国内版</span><small>China</small></button><button type="button" role="menuitemradio" data-realm="codearts" ><span>CodeArts</span><small>华为云</small></button><button type="button" role="menuitemradio" data-realm="raccoon" ><span>小浣熊</span><small>Raccoon</small></button><button type="button" role="menuitemradio" data-realm="all" data-analytics-only="1" hidden><span>全部</span><small>All</small></button></div></div>
       </div>
     </div>
@@ -12395,6 +12650,58 @@ html[data-ui="next"][data-next-skin="agent2api"] #pageSettings .next-settings-co
     </div>
     <!-- 传统布局版本视图切换位于顶栏「视图」下拉，新版布局使用上方分段开关，均共用 VIEW_REALM。 -->
   </div>
+  <section id="a2AcctFilterCard" class="a2-acct-filter-card" aria-label="账号筛选工作台">
+    <div class="a2-acct-row">
+      <div class="a2-filter-group">
+        <span class="a2-filter-lbl">提供商</span>
+        <select id="a2AcctProvider" class="a2-select" aria-label="提供商" onchange="a2SelectProvider(this.value)">
+          <option value="all">全部 (0)</option>
+          <option value="intl">WorkBuddy 国际版 (0)</option>
+          <option value="cn">WorkBuddy 国内版 (0)</option>
+        </select>
+      </div>
+      <span class="a2-vsep" aria-hidden="true"></span>
+      <div class="a2-filter-group a2-filter-search-wrap">
+        <span class="a2-filter-lbl">搜索</span>
+        <div class="a2-search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="a2AcctSearch" type="search" placeholder="账号名 / 备注 / UID" aria-label="搜索账号" oninput="a2SetAccountSearch(this.value)">
+        </div>
+      </div>
+      <span class="a2-vsep" aria-hidden="true"></span>
+      <div class="a2-filter-group">
+        <span class="a2-filter-lbl">状态</span>
+        <div class="a2-seg-track a2-acct-seg" role="group" aria-label="账号状态筛选">
+          <button type="button" class="a2-seg-btn active" data-a2-status="" aria-pressed="true" onclick="a2SetAccountStatus('')">全部 <em id="a2CntStatusAll">0</em></button>
+          <button type="button" class="a2-seg-btn" data-a2-status="enabled" aria-pressed="false" onclick="a2SetAccountStatus('enabled')">启用 <em id="a2CntStatusEnabled">0</em></button>
+          <button type="button" class="a2-seg-btn" data-a2-status="disabled" aria-pressed="false" onclick="a2SetAccountStatus('disabled')">禁用 <em id="a2CntStatusDisabled">0</em></button>
+        </div>
+      </div>
+    </div>
+    <div class="a2-acct-row a2-acct-row-2">
+      <div class="a2-filter-group">
+        <span class="a2-filter-lbl">限额</span>
+        <div class="a2-seg-track a2-acct-seg" role="group" aria-label="账号限额筛选">
+          <button type="button" class="a2-seg-btn active" data-a2-quota="" aria-pressed="true" onclick="a2SetAccountQuota('')">全部 <em id="a2CntQuotaAll">0</em></button>
+          <button type="button" class="a2-seg-btn" data-a2-quota="normal" aria-pressed="false" onclick="a2SetAccountQuota('normal')">正常 <em id="a2CntQuotaNormal">0</em></button>
+          <button type="button" class="a2-seg-btn" data-a2-quota="limited" aria-pressed="false" onclick="a2SetAccountQuota('limited')">已限流 <em id="a2CntQuotaLimited">0</em></button>
+        </div>
+      </div>
+      <span class="a2-vsep" aria-hidden="true"></span>
+      <div class="a2-filter-group">
+        <span class="a2-filter-lbl">分组</span>
+        <select id="a2AcctGroup" class="a2-select a2-select-sm" aria-label="账号分组" onchange="a2SetAccountGroup(this.value)">
+          <option value="">全部分组</option>
+        </select>
+      </div>
+      <div class="a2-acct-cta-group">
+        <button type="button" class="sec" id="a2BtnRefresh" onclick="a2RefreshAccounts(this)">刷新</button>
+        <button type="button" class="primary" id="a2BtnAdd" onclick="a2AddAccount()">添加账号</button>
+        <button type="button" class="sec" id="a2BtnCredits" onclick="a2FetchCredits(this)">查询余额</button>
+        <button type="button" class="sec" id="a2BtnMoreTools" aria-expanded="false" onclick="a2ToggleMoreTools(this)">更多操作 ▾</button>
+      </div>
+    </div>
+  </section>
   <!-- 拆分模式下账号区块的落点（页头之后、原顺序）；合并模式搬走之后这里就空着 -->
   <span id="accountsHomeAnchor" hidden></span>
   <!-- CodeArts 视图：账号池由本进程直接管理。 -->
@@ -12510,6 +12817,21 @@ html[data-ui="next"][data-next-skin="agent2api"] #pageSettings .next-settings-co
               aria-controls="accountsBody" onclick="toggleAccountsSection(event)"
               title="折叠 / 展开账号区"><span class="disclosure-chevron" aria-hidden="true"></span>账号列表</button><em id="acctCount"></em>
     </h2>
+    <div id="a2AcctTableBar" class="a2-acct-tablebar">
+      <div class="a2-acct-tablebar-left">
+        <label class="a2-sel-all">
+          <input type="checkbox" id="a2AcctSelAll" onchange="a2ToggleSelectAll(this)">
+          <span id="a2AcctSelAllLabel">全选本页账号</span>
+        </label>
+        <button type="button" class="a2-link-btn" id="a2AcctSelFiltered" onclick="selectFilteredAccounts(this)">选择全部筛选结果（<span id="a2AcctFilteredCount">0</span> 个）</button>
+        <span class="a2-sel-summary">已选 <b id="a2AcctSelectedCount">0</b> 个 · 共 <b id="a2AcctTotalCount">0</b> 个</span>
+      </div>
+      <div class="a2-acct-tablebar-right">
+        <button type="button" class="sec mini" id="a2BtnGroupView" onclick="a2ToggleGroupView(this)">分组与排序</button>
+        <button type="button" class="sec mini" id="a2BtnCollapse" onclick="toggleAccountsSection(event)">折叠</button>
+        <button type="button" class="sec mini" id="a2BtnCols" onclick="a2OpenCols()">⚙ 列设置</button>
+      </div>
+    </div>
     <div id="accountsBody" class="collapse">
       <div class="collapse-inner">
     <div class="console-filterbar acct-filterbar" aria-label="账号列表筛选">
@@ -12591,6 +12913,14 @@ html[data-ui="next"][data-next-skin="agent2api"] #pageSettings .next-settings-co
     </div>
   </div>
     <div id="accounts"></div>
+    <div id="a2AcctFooter" class="a2-acct-footer">
+      <span>共 <b id="a2PgTotal">0</b> 条</span>
+      <span>每页 <b>50</b> 条</span>
+      <label class="a2-pg-jump">跳至 <input id="a2PgJump" type="number" min="1" value="1" onkeydown="if(event.key==='Enter') a2JumpPage(this.value)" onchange="a2JumpPage(this.value)"> 页</label>
+      <button type="button" class="sec mini" id="a2PgPrev" onclick="changeAcctPage(-1)">上一页</button>
+      <button type="button" class="sec mini" id="a2PgNext" onclick="changeAcctPage(1)">下一页</button>
+      <span class="a2-pg-stat">第 <b id="a2PgCur">1</b> / <b id="a2PgPages">1</b> 页</span>
+    </div>
       </div>
     </div>
   </section>
@@ -21915,6 +22245,7 @@ function accountIsHealthy(a){
     && !a.inCooldown && !a.breakerFor && !a.degradeFor;
 }
 const ACCOUNT_FILTERS = {query: '', status: '', group: '', errorCode: ''};
+ACCOUNT_FILTERS.quota = '';
 function accountErrorText(a){
   return String((a && (a.lastErrorDetail || a.lastError)) || '');
 }
@@ -21928,11 +22259,19 @@ function accountErrorCode(a){
   const httpCode = text.match(/\bHTTP\s+(\d{3})\b/i);
   return httpCode ? httpCode[1] : '';
 }
+function accountIsRateLimited(a){
+  if(!a) return false;
+  const code = accountErrorCode(a);
+  return !!(a.inCooldown || a.breakerFor || a.degradeFor || code === '429' || code === '6004');
+}
 function accountMatchesFilters(a){
   const q = ACCOUNT_FILTERS.query.trim().toLowerCase();
   if(q && ![a.nickname, a.note, a.uid].some(v => String(v || '').toLowerCase().includes(q))) return false;
   if(ACCOUNT_FILTERS.group && String(a.group || '') !== ACCOUNT_FILTERS.group) return false;
   if(ACCOUNT_FILTERS.errorCode && accountErrorCode(a) !== ACCOUNT_FILTERS.errorCode) return false;
+  if(ACCOUNT_FILTERS.quota === 'limited' && !accountIsRateLimited(a)) return false;
+  if(ACCOUNT_FILTERS.quota === 'normal' && accountIsRateLimited(a)) return false;
+  if(ACCOUNT_FILTERS.status === 'enabled') return !!a.enabled && !a.accountBanned;
   if(ACCOUNT_FILTERS.status === 'disabled') return !a.enabled || !!a.accountBanned;
   if(ACCOUNT_FILTERS.status === 'non_renewable'){
     return !!(a.nonRenewable || a.refreshRevoked || a.tokenExpired || a.expiresIn === 'expired');
@@ -21949,14 +22288,19 @@ function resetAccountFilters(){
   ACCOUNT_FILTERS.status = '';
   ACCOUNT_FILTERS.group = '';
   ACCOUNT_FILTERS.errorCode = '';
+  ACCOUNT_FILTERS.quota = '';
   const q = document.getElementById('accountSearchFilter');
   const s = document.getElementById('accountStatusFilter');
   const g = document.getElementById('accountGroupFilter');
   const e = document.getElementById('accountErrorFilter');
+  const a2q = document.getElementById('a2AcctSearch');
+  const a2g = document.getElementById('a2AcctGroup');
   if(q) q.value = '';
   if(s) s.value = '';
   if(g) g.value = '';
   if(e) e.value = '';
+  if(a2q) a2q.value = '';
+  if(a2g) a2g.value = '';
 }
 function clearAccountFilters(){
   resetAccountFilters();
@@ -22570,7 +22914,7 @@ function renderAccounts(){
   if(ACCT_PAGE_REALM !== currentView){ ACCT_PAGE_REALM = currentView; ACCT_PAGE = 1; }
   const filterKey = ACCOUNT_FILTERS.query + '\u0001' + ACCOUNT_FILTERS.status
     + '\u0001' + ACCOUNT_FILTERS.group + '\u0001' + ACCOUNT_FILTERS.errorCode + '\u0001'
-    + POOL_FILTER;
+    + (ACCOUNT_FILTERS.quota || '') + '\u0001' + POOL_FILTER;
   const groupSelect = document.getElementById('accountGroupFilter');
   if(groupSelect){
     const groups = Array.from(new Set(list.map(a => String(a.group || '')).filter(Boolean))).sort();
@@ -39575,7 +39919,283 @@ function quickMatches(items, query){
       statusEl.appendChild(document.createTextNode(' ' + label));
       statusEl.title = label;
     }
+    syncA2AccountsWorkbench();
   }
+
+  function a2AccountsForRealm(realm){
+    var all = Array.isArray(window.ACCOUNTS) ? window.ACCOUNTS : [];
+    if(realm === 'codearts'){
+      var ca = window.CODEARTS_OVERVIEW && Array.isArray(window.CODEARTS_OVERVIEW.accounts) ? window.CODEARTS_OVERVIEW.accounts : [];
+      return ca;
+    }
+    if(realm === 'raccoon'){
+      var rac = window.RACCOON_OVERVIEW && Array.isArray(window.RACCOON_OVERVIEW.accounts) ? window.RACCOON_OVERVIEW.accounts : [];
+      return rac;
+    }
+    if(realm === 'all') return all;
+    return all.filter(function(a){ return !a.realm || a.realm === realm; });
+  }
+
+  function syncA2AccountsWorkbench(){
+    var view = window.VIEW_REALM || 'intl';
+    var skin = getNextSkin();
+    var allAccts = Array.isArray(window.ACCOUNTS) ? window.ACCOUNTS : [];
+    var isExternal = (view === 'codearts' || view === 'raccoon');
+    var caEnabled = Array.isArray(window.REALM_OPTIONS) && window.REALM_OPTIONS.indexOf('codearts') >= 0;
+    var racEnabled = Array.isArray(window.REALM_OPTIONS) && window.REALM_OPTIONS.indexOf('raccoon') >= 0;
+
+    var provSel = document.getElementById('a2AcctProvider');
+    if(provSel){
+      var intlCnt = allAccts.filter(function(a){ return !a.realm || a.realm === 'intl'; }).length;
+      var cnCnt = allAccts.filter(function(a){ return a.realm === 'cn'; }).length;
+      var caCnt = a2AccountsForRealm('codearts').length;
+      var racCnt = a2AccountsForRealm('raccoon').length;
+      var opts = [
+        '<option value="all">全部 (' + allAccts.length + ')</option>',
+        '<option value="intl">WorkBuddy 国际版 (' + intlCnt + ')</option>',
+        '<option value="cn">WorkBuddy 国内版 (' + cnCnt + ')</option>'
+      ];
+      if(caEnabled || view === 'codearts') opts.push('<option value="codearts">CodeArts (' + caCnt + ')</option>');
+      if(racEnabled || view === 'raccoon') opts.push('<option value="raccoon">小浣熊 (' + racCnt + ')</option>');
+      provSel.innerHTML = opts.join('');
+      provSel.value = view;
+    }
+
+    var baseList = a2AccountsForRealm(view);
+    if(!isExternal && typeof window.POOL_FILTER === 'string' && window.POOL_FILTER !== 'all'){
+      baseList = baseList.filter(function(a){ return String(a.poolScope || 'text') === window.POOL_FILTER; });
+    }
+    var q = (typeof window.ACCOUNT_FILTERS === 'object' && window.ACCOUNT_FILTERS && window.ACCOUNT_FILTERS.query)
+      ? String(window.ACCOUNT_FILTERS.query).trim().toLowerCase() : '';
+    var grp = (typeof window.ACCOUNT_FILTERS === 'object' && window.ACCOUNT_FILTERS && window.ACCOUNT_FILTERS.group)
+      ? String(window.ACCOUNT_FILTERS.group) : '';
+    var scoped = baseList.filter(function(a){
+      if(q && ![a.nickname, a.note, a.uid].some(function(v){ return String(v || '').toLowerCase().indexOf(q) >= 0; })) return false;
+      if(grp && String(a.group || '') !== grp) return false;
+      return true;
+    });
+
+    var enabledCnt = scoped.filter(function(a){ return isExternal ? !a.disabled : (!!a.enabled && !a.accountBanned); }).length;
+    var disabledCnt = scoped.length - enabledCnt;
+    var limitedCnt = scoped.filter(function(a){ return typeof window.accountIsRateLimited === 'function' ? window.accountIsRateLimited(a) : !!(a.inCooldown || a.breakerFor || a.degradeFor); }).length;
+    var normalCnt = scoped.length - limitedCnt;
+
+    function setTxt(id, v){ var el = document.getElementById(id); if(el) el.textContent = String(v); }
+    setTxt('a2CntStatusAll', scoped.length);
+    setTxt('a2CntStatusEnabled', enabledCnt);
+    setTxt('a2CntStatusDisabled', disabledCnt);
+    setTxt('a2CntQuotaAll', scoped.length);
+    setTxt('a2CntQuotaNormal', normalCnt);
+    setTxt('a2CntQuotaLimited', limitedCnt);
+
+    var curStatus = (!isExternal && window.ACCOUNT_FILTERS) ? String(window.ACCOUNT_FILTERS.status || '') : '';
+    var curQuota = (!isExternal && window.ACCOUNT_FILTERS) ? String(window.ACCOUNT_FILTERS.quota || '') : '';
+    var statusBtns = document.querySelectorAll('[data-a2-status]');
+    for(var i = 0; i < statusBtns.length; i++){
+      var sb = statusBtns[i];
+      var sOn = sb.getAttribute('data-a2-status') === curStatus;
+      sb.classList.toggle('active', sOn);
+      sb.setAttribute('aria-pressed', sOn ? 'true' : 'false');
+      sb.disabled = isExternal;
+    }
+    var quotaBtns = document.querySelectorAll('[data-a2-quota]');
+    for(var k = 0; k < quotaBtns.length; k++){
+      var qb = quotaBtns[k];
+      var qOn = qb.getAttribute('data-a2-quota') === curQuota;
+      qb.classList.toggle('active', qOn);
+      qb.setAttribute('aria-pressed', qOn ? 'true' : 'false');
+      qb.disabled = isExternal;
+    }
+
+    var searchEl = document.getElementById('a2AcctSearch');
+    if(searchEl && document.activeElement !== searchEl && window.ACCOUNT_FILTERS){
+      searchEl.value = window.ACCOUNT_FILTERS.query || '';
+    }
+    var srcGrp = document.getElementById('accountGroupFilter');
+    var a2Grp = document.getElementById('a2AcctGroup');
+    if(a2Grp){
+      if(srcGrp && !isExternal){
+        a2Grp.innerHTML = srcGrp.innerHTML;
+        a2Grp.value = (window.ACCOUNT_FILTERS && window.ACCOUNT_FILTERS.group) || '';
+      }
+      a2Grp.disabled = isExternal;
+    }
+    var moreBtn = document.getElementById('a2BtnMoreTools');
+    if(moreBtn) moreBtn.hidden = isExternal;
+
+    var filtered = (!isExternal && typeof window.filteredAccountsForBulk === 'function') ? window.filteredAccountsForBulk() : scoped;
+    var selectedCnt = (!isExternal && window.ACCOUNT_SELECTED && typeof window.ACCOUNT_SELECTED.size === 'number') ? window.ACCOUNT_SELECTED.size : 0;
+    setTxt('a2AcctFilteredCount', filtered.length);
+    setTxt('a2AcctSelectedCount', selectedCnt);
+    setTxt('a2AcctTotalCount', filtered.length);
+
+    var a2SelAll = document.getElementById('a2AcctSelAll');
+    var realSelAll = document.getElementById('acctSelAll');
+    if(a2SelAll){
+      a2SelAll.checked = !!(realSelAll ? realSelAll.checked : (filtered.length && selectedCnt >= filtered.length));
+      a2SelAll.disabled = filtered.length === 0;
+    }
+    var groupBtn = document.getElementById('a2BtnGroupView');
+    var origGroupBtn = document.getElementById('btnAcctGroupView');
+    if(groupBtn && origGroupBtn){
+      var pressed = origGroupBtn.getAttribute('aria-pressed') === 'true';
+      groupBtn.classList.toggle('active', pressed);
+      groupBtn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    }
+    var collapseBtn = document.getElementById('a2BtnCollapse');
+    var origCollapse = document.getElementById('accountsToggle');
+    if(collapseBtn && origCollapse){
+      collapseBtn.textContent = origCollapse.getAttribute('aria-expanded') === 'false' ? '展开' : '折叠';
+    }
+
+    var curPg = typeof window.ACCT_PAGE === 'number' ? window.ACCT_PAGE : 1;
+    var totPg = typeof window.ACCT_TOTAL_PAGES === 'number' ? window.ACCT_TOTAL_PAGES : 1;
+    setTxt('a2PgTotal', filtered.length);
+    setTxt('a2PgCur', curPg);
+    setTxt('a2PgPages', totPg);
+    var jumpEl = document.getElementById('a2PgJump');
+    if(jumpEl && document.activeElement !== jumpEl){
+      jumpEl.max = String(totPg);
+      jumpEl.value = String(curPg);
+    }
+    var prevBtn = document.getElementById('a2PgPrev');
+    var nextBtn = document.getElementById('a2PgNext');
+    if(prevBtn) prevBtn.disabled = curPg <= 1;
+    if(nextBtn) nextBtn.disabled = curPg >= totPg;
+
+    var topPill = document.getElementById('a2TopEnabledPill');
+    var topPillText = document.getElementById('a2TopEnabledText');
+    var acctPage = document.getElementById('pageAccounts');
+    if(topPill && topPillText){
+      var onAcct = !!(acctPage && acctPage.classList.contains('active'));
+      topPill.hidden = !(skin === 'agent2api' && onAcct);
+      topPill.classList.toggle('is-active', enabledCnt > 0);
+      topPillText.textContent = enabledCnt + ' 个启用';
+    }
+  }
+
+  function a2SelectProvider(val){
+    if(typeof window.switchViewRealm === 'function') window.switchViewRealm(val || 'intl');
+    syncA2AccountsWorkbench();
+  }
+  function a2SetAccountSearch(val){
+    if(window.ACCOUNT_FILTERS) window.ACCOUNT_FILTERS.query = String(val || '');
+    var orig = document.getElementById('accountSearchFilter');
+    if(orig) orig.value = String(val || '');
+    if(typeof window.clearAccountSelection === 'function') window.clearAccountSelection();
+    if(typeof window.renderAccounts === 'function') window.renderAccounts();
+    syncA2AccountsWorkbench();
+  }
+  function a2SetAccountStatus(val){
+    if(window.ACCOUNT_FILTERS) window.ACCOUNT_FILTERS.status = String(val || '');
+    var orig = document.getElementById('accountStatusFilter');
+    if(orig) orig.value = (val === 'disabled' ? 'disabled' : '');
+    if(typeof window.clearAccountSelection === 'function') window.clearAccountSelection();
+    if(typeof window.renderAccounts === 'function') window.renderAccounts();
+    syncA2AccountsWorkbench();
+  }
+  function a2SetAccountQuota(val){
+    if(window.ACCOUNT_FILTERS) window.ACCOUNT_FILTERS.quota = String(val || '');
+    if(typeof window.clearAccountSelection === 'function') window.clearAccountSelection();
+    if(typeof window.renderAccounts === 'function') window.renderAccounts();
+    syncA2AccountsWorkbench();
+  }
+  function a2SetAccountGroup(val){
+    if(window.ACCOUNT_FILTERS) window.ACCOUNT_FILTERS.group = String(val || '');
+    var orig = document.getElementById('accountGroupFilter');
+    if(orig) orig.value = String(val || '');
+    if(typeof window.clearAccountSelection === 'function') window.clearAccountSelection();
+    if(typeof window.renderAccounts === 'function') window.renderAccounts();
+    syncA2AccountsWorkbench();
+  }
+  function a2RefreshAccounts(btn){
+    var v = window.VIEW_REALM || 'intl';
+    if(v === 'codearts' && typeof window.loadCodeartsOverview === 'function') return window.loadCodeartsOverview(true);
+    if(v === 'raccoon' && typeof window.loadRaccoonOverview === 'function') return window.loadRaccoonOverview(true);
+    if(typeof window.refresh === 'function') return window.refresh(btn);
+  }
+  function a2AddAccount(){
+    var v = window.VIEW_REALM || 'intl';
+    if(v === 'codearts' && typeof window.openCodeartsOauthModal === 'function') return window.openCodeartsOauthModal();
+    if(v === 'raccoon' && typeof window.openRaccoonLoginModal === 'function') return window.openRaccoonLoginModal();
+    if(typeof window.openLoginModal === 'function') return window.openLoginModal();
+  }
+  function a2FetchCredits(btn){
+    var v = window.VIEW_REALM || 'intl';
+    if(v === 'codearts' && typeof window.refreshCodeartsCredits === 'function') return window.refreshCodeartsCredits(btn);
+    if(v === 'raccoon' && typeof window.refreshRaccoonCredits === 'function') return window.refreshRaccoonCredits(btn);
+    if(typeof window.fetchCredits === 'function') return window.fetchCredits(btn);
+  }
+  function a2ToggleMoreTools(btn){
+    var bar = document.getElementById('accountToolbar');
+    if(!bar) return;
+    var open = bar.classList.toggle('a2-tools-open');
+    if(btn){
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '收起操作 ▴' : '更多操作 ▾';
+    }
+  }
+  function a2ToggleSelectAll(box){
+    var checked = !!(box && box.checked);
+    var realSel = document.getElementById('acctSelAll');
+    if(realSel) realSel.checked = checked;
+    if(typeof window.toggleAcctSelAll === 'function'){
+      window.toggleAcctSelAll({checked: checked});
+    }
+    syncA2AccountsWorkbench();
+  }
+  function a2ToggleGroupView(btn){
+    var orig = document.getElementById('btnAcctGroupView') || btn;
+    if(typeof window.toggleAccountGroupView === 'function') window.toggleAccountGroupView(orig);
+    syncA2AccountsWorkbench();
+  }
+  function a2OpenCols(){
+    var btn = document.getElementById('chooseCols');
+    if(btn && typeof btn.click === 'function'){ btn.click(); return; }
+    var dlg = document.getElementById('columnDialog');
+    if(dlg && typeof dlg.showModal === 'function') dlg.showModal();
+  }
+  function a2JumpPage(val){
+    var n = parseInt(val, 10);
+    if(!isFinite(n)) return;
+    var tot = typeof window.ACCT_TOTAL_PAGES === 'number' ? window.ACCT_TOTAL_PAGES : 1;
+    var clamped = Math.max(1, Math.min(tot, n));
+    if(typeof window.gotoAcctPage === 'function') window.gotoAcctPage(clamped);
+    syncA2AccountsWorkbench();
+  }
+
+  function wrapA2Hook(name){
+    if(typeof window[name] !== 'function') return;
+    var flag = '__a2Wrapped_' + name;
+    if(window[flag]) return;
+    var orig = window[name];
+    window[flag] = true;
+    window[name] = function(){
+      var res = orig.apply(this, arguments);
+      if(res && typeof res.then === 'function'){
+        return res.then(function(v){ syncA2AccountsWorkbench(); return v; });
+      }
+      syncA2AccountsWorkbench();
+      return res;
+    };
+  }
+  ['renderAccounts', 'updateUI', 'switchViewRealm', 'toggleAccountSelection',
+   'toggleAcctSelAll', 'selectFilteredAccounts', 'nextGo', 'toggleAccountsSection'].forEach(wrapA2Hook);
+
+  window.syncA2AccountsWorkbench = syncA2AccountsWorkbench;
+  window.a2SelectProvider = a2SelectProvider;
+  window.a2SetAccountSearch = a2SetAccountSearch;
+  window.a2SetAccountStatus = a2SetAccountStatus;
+  window.a2SetAccountQuota = a2SetAccountQuota;
+  window.a2SetAccountGroup = a2SetAccountGroup;
+  window.a2RefreshAccounts = a2RefreshAccounts;
+  window.a2AddAccount = a2AddAccount;
+  window.a2FetchCredits = a2FetchCredits;
+  window.a2ToggleMoreTools = a2ToggleMoreTools;
+  window.a2ToggleSelectAll = a2ToggleSelectAll;
+  window.a2ToggleGroupView = a2ToggleGroupView;
+  window.a2OpenCols = a2OpenCols;
+  window.a2JumpPage = a2JumpPage;
 
   function selectNextSkin(skin, evt){
     if(evt){
