@@ -226,5 +226,38 @@ assert.strictEqual(styleDefault.documentElement.getAttribute('data-theme-style')
 const styleExisting = makeHarness({stored:'light', styleStored:'claude'});
 assert.strictEqual(styleExisting.documentElement.getAttribute('data-theme-style'), 'claude', '已有主题偏好应得到保留');
 
+// 可选 Agent2API 风格：默认保持 default，URL ?skin=agent2api 或 localStorage 可启用并持久化。
+assert.ok(html.includes('<style id="wb-agent2api-skin">'), '缺少 Agent2API 皮肤样式块');
+assert.ok(html.includes('--accent:#007AFF;') && html.includes('--bg:#000000;'),
+  'Agent2API 皮肤缺少苹果蓝浅色或纯黑深色 token');
+assert.ok(html.includes('id="sectionUiAppearance"') && html.includes('data-next-skin-option="agent2api"'),
+  '设置页缺少可选风格开关');
+assert.ok(html.includes('function selectNextSkin('), '缺少 selectNextSkin 处理函数');
+
+const skinInitMatch = html.match(/<script>\s*(\(function\(\)\{\s*var SKIN_KEY = 'wb-next-skin';[\s\S]*?\}\)\(\);)\s*<\/script>/);
+assert.ok(skinInitMatch, '缺少 wb-next-skin 首帧初始化脚本');
+function runSkinBoot(search, stored) {
+  const attrs = {};
+  const store = new Map(stored ? [['wb-next-skin', stored]] : []);
+  const win = {};
+  const doc = { documentElement: { setAttribute: (k, v) => { attrs[k] = v; } } };
+  const ls = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => { store.set(k, String(v)); },
+  };
+  new Function('window', 'document', 'localStorage', 'location', skinInitMatch[1])(
+    win, doc, ls, { search: search || '' }
+  );
+  return { attr: attrs['data-next-skin'], stored: store.get('wb-next-skin') };
+}
+assert.strictEqual(runSkinBoot('', null).attr, 'default', '未设置时默认皮肤应为 default');
+assert.strictEqual(runSkinBoot('', 'agent2api').attr, 'agent2api', '已保存的 agent2api 皮肤应生效');
+const paramOn = runSkinBoot('?skin=agent2api', 'default');
+assert.strictEqual(paramOn.attr, 'agent2api', '?skin=agent2api 应切换皮肤');
+assert.strictEqual(paramOn.stored, 'agent2api', '?skin=agent2api 应写入 localStorage');
+const paramOff = runSkinBoot('?skin=default', 'agent2api');
+assert.strictEqual(paramOff.attr, 'default', '?skin=default 应恢复默认皮肤');
+assert.strictEqual(paramOff.stored, 'default', '?skin=default 应写回 localStorage');
+
 console.log('dashboard theme assertions passed '
   + `(${mustBeGlobal.length} exported handlers, ${handlers.size} inline handlers swept)`);
